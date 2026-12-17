@@ -75,6 +75,10 @@ jobs:
           # Insert sdk/ndk paths into [app] section (before [buildozer])
           sed -i "s|^\[buildozer\]|android.sdk_path = ${ANDROID_HOME}\nandroid.ndk_path = ${ANDROID_HOME}/ndk/25.1.8937393\n\n[buildozer]|" buildozer.spec
 
+      - name: Create main.py entry point
+        # python-for-android always launches main.py
+        run: cp aim_trainer_android.py main.py
+
       - name: Build APK
         run: buildozer -v android debug 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
 

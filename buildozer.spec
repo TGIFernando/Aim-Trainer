@@ -32,6 +32,11 @@ android.archs = arm64-v8a, armeabi-v7a
 # presplash.filename = %(source.dir)s/presplash.png
 presplash_color = #0a0a19
 
+# Use the SDK packages the workflow installs instead of fetching the newest
+# (buildozer otherwise tries to install preview build-tools that don't exist)
+android.skip_update = True
+android.accept_sdk_license = True
+
 [buildozer]
 log_level = 2
 warn_on_root = 1
