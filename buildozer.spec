@@ -37,6 +37,10 @@ presplash_color = #0a0a19
 android.skip_update = True
 android.accept_sdk_license = True
 
+# Pin python-for-android: buildozer clones its own copy (ignoring the pip pin),
+# and the latest targets Python 3.14, which kivy 2.2.1 / Cython 0.29 can't build
+p4a.branch = v2023.09.16
+
 [buildozer]
 log_level = 2
 warn_on_root = 1
